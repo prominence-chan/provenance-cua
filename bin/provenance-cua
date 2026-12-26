@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run from a checkout without installing: bin/provenance-cua <command> (needs pyobjc + Pillow; see README).
+here=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" exec "${PROVENANCE_CUA_PYTHON:-python3}" \
+    -c 'import sys; del sys.path[0]; from provenance_cua.cli import entry; entry()' "$@"

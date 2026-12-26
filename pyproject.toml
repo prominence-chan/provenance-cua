@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "provenance-cua"
+dynamic = ["version"]
+description = "Text-first, background-first computer use for macOS apps: CLI, MCP server and agent skill."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Provenance CUA contributors" }]
+keywords = ["macos", "accessibility", "computer-use", "agents", "mcp", "llm"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Environment :: MacOS X",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS :: MacOS X",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Desktop Environment",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "pyobjc-core>=10; sys_platform == 'darwin'",
+  "pyobjc-framework-ApplicationServices>=10; sys_platform == 'darwin'",
+  "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
+  "pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'",
+  "pyobjc-framework-ScreenCaptureKit>=10; sys_platform == 'darwin'",
+  "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",
+  "Pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "tiktoken"]
+
+[project.scripts]
+provenance-cua = "provenance_cua.cli:entry"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "provenance_cua.__version__" }
+
+[tool.setuptools.package-data]
+provenance_cua = ["SKILL.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["mac: drives real apps (needs Accessibility; run with PROVENANCE_CUA_E2E=1)"]
+
+[project.urls]
+Repository = "https://github.com/prominence-chan/provenance-cua"
+Issues = "https://github.com/prominence-chan/provenance-cua/issues"
